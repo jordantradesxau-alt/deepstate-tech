@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Deepstate Tech — Engineering Digital Possibilities{% endblock %}</title>
+  <meta name="description" content="{% block description %}Multidisciplinary software engineering — websites, systems, data, automation, digital operations and infrastructure support.{% endblock %}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}Deepstate Tech{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Engineering digital possibilities.{% endblock %}">
+  <meta property="og:url" content="{{ request.url }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% include 'components/navbar.html' %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'components/footer.html' %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
