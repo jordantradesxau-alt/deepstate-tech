@@ -30,6 +30,18 @@ def create_app():
     def healthz():
         return jsonify(status="ok", phase=0, company="Deepstate Tech")
 
+    @app.route("/db-test")
+    def db_test():
+        from supabase_client import get_public_client
+        client = get_public_client()
+        if client is None:
+            return jsonify(ok=False, error="Supabase client not configured"), 500
+        try:
+            resp = client.table("divisions").select("name, slug").order("display_order").execute()
+            return jsonify(ok=True, count=len(resp.data), divisions=resp.data)
+        except Exception as e:
+            return jsonify(ok=False, error=str(e)), 500
+
     return app
 
 
