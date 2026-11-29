@@ -13,8 +13,8 @@
 
     <ul class="navbar-nav" id="navMenu">
       <li><a href="{{ url_for('public.index') }}" class="navbar-link {% if request.endpoint == 'public.index' %}active{% endif %}">Home</a></li>
-      <li><a href="#" class="navbar-link">Services</a></li>
-      <li><a href="#" class="navbar-link">Our Work</a></li>
+      <li><a href="{{ url_for('public.services') }}" class="navbar-link {% if request.endpoint == 'public.services' %}active{% endif %}">Services</a></li>
+      <li><a href="{{ url_for('public.projects') }}" class="navbar-link {% if request.endpoint == 'public.projects' %}active{% endif %}">Our Work</a></li>
       <li><a href="#" class="navbar-link">About</a></li>
       <li><a href="#" class="navbar-link">Contact</a></li>
       <li><a href="#" class="btn btn-primary">Start a Project</a></li>

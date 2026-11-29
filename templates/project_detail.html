@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} — Deepstate Tech{% endblock %}
+{% block description %}{{ project.short_description }}{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="padding-top: calc(var(--space-24) + 60px); padding-bottom: var(--space-16);">
+  <div class="container">
+    <div class="hero-inner" style="max-width: 820px;">
+      <span class="eyebrow">{{ project.category }}</span>
+      <h1>{{ project.title }}</h1>
+      <p class="hero-description">{{ project.short_description }}</p>
+
+      <div class="hero-actions">
+        {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Visit live site</a>
+        {% endif %}
+        {% if project.demo_url %}
+        <a href="{{ project.demo_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Live Demo</a>
+        {% endif %}
+        {% if project.github_url %}
+        <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width: 900px;">
+    {% if project.cover_image_path %}
+    <img src="{{ project.cover_image_path }}" alt="{{ project.title }}" style="width: 100%; border-radius: var(--radius-lg); margin-bottom: var(--space-12);">
+    {% endif %}
+
+    {% if project.problem_statement %}
+    <div style="margin-bottom: var(--space-12);">
+      <span class="eyebrow">The Problem</span>
+      <h2 style="margin-bottom: var(--space-4);">What needed to change.</h2>
+      <p style="font-size: 1.0625rem;">{{ project.problem_statement }}</p>
+    </div>
+    {% endif %}
+
+    {% if project.solution %}
+    <div style="margin-bottom: var(--space-12);">
+      <span class="eyebrow">The Solution</span>
+      <h2 style="margin-bottom: var(--space-4);">How we approached it.</h2>
+      <p style="font-size: 1.0625rem;">{{ project.solution }}</p>
+    </div>
+    {% endif %}
+
+    {% if project.full_description %}
+    <div style="margin-bottom: var(--space-12);">
+      <span class="eyebrow">In Detail</span>
+      <p style="font-size: 1.0625rem;">{{ project.full_description }}</p>
+    </div>
+    {% endif %}
+
+    {% if project.features %}
+    <div style="margin-bottom: var(--space-12);">
+      <span class="eyebrow">Key Features</span>
+      <h2 style="margin-bottom: var(--space-6);">What it does.</h2>
+      <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
+        {% for feature in project.features %}
+        <li style="padding-left: var(--space-6); position: relative; color: var(--text-secondary);">
+          <span style="position: absolute; left: 0; color: var(--blue-light);">✓</span>
+          {{ feature }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if project.technologies %}
+    <div style="margin-bottom: var(--space-12);">
+      <span class="eyebrow">Technologies</span>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4);">
+        {% for tech in project.technologies %}
+        <span style="padding: var(--space-2) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem; font-family: var(--font-mono); color: var(--text-secondary);">{{ tech }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section-cta">
+  <div class="container">
+    <span class="eyebrow">Similar project?</span>
+    <h2>Let's build something like this for you.</h2>
+    <a href="#" class="btn btn-primary btn-lg">Start a Project</a>
+  </div>
+</section>
+
+{% endblock %}

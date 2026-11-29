@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Services — Deepstate Tech{% endblock %}
+{% block description %}Six technical divisions. Websites, custom software, data intelligence, automation, digital operations and infrastructure support.{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="padding-top: calc(var(--space-24) + 60px); padding-bottom: var(--space-16);">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow">Services</span>
+      <h1>Six divisions. One engineering studio.</h1>
+      <p class="hero-description">
+        Every Deepstate Tech project draws from the specific division that fits its needs. Choose the services that match your goals, or talk to us and we'll help you scope the right combination.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% for division in divisions %}
+<section class="{% if loop.index is even %}section-divisions{% endif %}">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); align-items: start;">
+      <div>
+        <span class="eyebrow">Division {{ '%02d' % loop.index }}</span>
+        <h2 style="margin-bottom: var(--space-4);">{{ division.name }}</h2>
+        <p>{{ division.description }}</p>
+        <a href="{{ url_for('public.contact', division=division.slug) if false else '#' }}"
+           class="btn btn-secondary"
+           style="margin-top: var(--space-6);">
+          Discuss a project
+        </a>
+      </div>
+
+      <div>
+        {% if division.services %}
+        <div class="divisions-grid" style="grid-template-columns: 1fr 1fr;">
+          {% for service in division.services %}
+          <div class="division-card">
+            <h4>{{ service.name }}</h4>
+            <p>{{ service.short_description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="division-card">
+          <p class="text-muted">Services for this division are being added.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="section-cta">
+  <div class="container">
+    <span class="eyebrow">Not sure which division fits?</span>
+    <h2>Tell us what you're trying to build.</h2>
+    <a href="#" class="btn btn-primary btn-lg">Start a Project</a>
+  </div>
+</section>
+
+{% endblock %}

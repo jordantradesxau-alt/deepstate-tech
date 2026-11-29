@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Work — Deepstate Tech{% endblock %}
+{% block description %}Software projects, business systems, dashboards and interactive demonstrations built by Deepstate Tech.{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="padding-top: calc(var(--space-24) + 60px); padding-bottom: var(--space-16);">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow">Our Work</span>
+      <h1>Software we've engineered.</h1>
+      <p class="hero-description">
+        A selection of completed projects, business systems and demonstrations. Each entry documents the problem, the solution and — where available — a live demo you can interact with.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    {% if projects %}
+    <div class="divisions-grid">
+      {% for project in projects %}
+      <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="division-card" style="text-decoration: none;">
+        {% if project.cover_image_path %}
+        <img src="{{ project.cover_image_path }}"
+             alt="{{ project.title }}"
+             style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-4);"
+             loading="lazy">
+        {% else %}
+        <div style="width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--bg-elevated), var(--bg-card)); border-radius: var(--radius); margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: center;">
+          <span class="eyebrow" style="margin: 0; opacity: 0.5;">{{ project.category }}</span>
+        </div>
+        {% endif %}
+
+        <span class="division-number">{{ project.category }}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.short_description }}</p>
+
+        {% if project.demo_url %}
+        <span class="btn-ghost" style="margin-top: auto;">View demo</span>
+        {% else %}
+        <span class="btn-ghost" style="margin-top: auto;">View project</span>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="section-header" style="max-width: 560px;">
+      <h2>Portfolio coming soon.</h2>
+      <p>We're documenting our latest work. Check back shortly, or contact us to discuss a project directly.</p>
+      <a href="#" class="btn btn-primary" style="margin-top: var(--space-6);">Start a Project</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section-cta">
+  <div class="container">
+    <span class="eyebrow">Want to see something specific?</span>
+    <h2>Tell us what you need and we'll show you how we'd build it.</h2>
+    <a href="#" class="btn btn-primary btn-lg">Start a Project</a>
+  </div>
+</section>
+
+{% endblock %}
