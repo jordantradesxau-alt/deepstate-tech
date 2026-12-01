@@ -42,6 +42,11 @@ def create_app():
         except Exception as e:
             return jsonify(ok=False, error=str(e)), 500
 
+    @app.errorhandler(404)
+    def not_found(e):
+        from flask import render_template
+        return render_template("404.html"), 404
+
     return app
 
 

@@ -1,0 +1,64 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Projects — Admin{% endblock %}
+{% block page_title %}Projects{% endblock %}
+
+{% block content %}
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Projects</h2>
+    <a href="{{ url_for('admin.project_new') }}" class="btn btn-primary btn-sm">+ New Project</a>
+  </div>
+
+  {% if projects %}
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Featured</th>
+          <th>Created</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in projects %}
+        <tr>
+          <td>
+            <strong style="color: var(--text-primary);">{{ p.title }}</strong>
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">/{{ p.slug }}</div>
+          </td>
+          <td>{{ p.category }}</td>
+          <td>
+            {% if p.is_published %}
+            <span class="admin-badge admin-badge-published">Published</span>
+            {% else %}
+            <span class="admin-badge admin-badge-draft">Draft</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if p.is_featured %}
+            <span class="admin-badge admin-badge-new">★ Featured</span>
+            {% else %}
+            <span class="text-muted" style="font-size: 0.875rem;">—</span>
+            {% endif %}
+          </td>
+          <td>{{ p.created_at[:10] }}</td>
+          <td style="text-align: right;">
+            <a href="{{ url_for('admin.project_edit', project_id=p.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admin-empty">
+    <p>No projects yet.</p>
+    <a href="{{ url_for('admin.project_new') }}" class="btn btn-primary" style="margin-top: var(--space-4);">Create your first project</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

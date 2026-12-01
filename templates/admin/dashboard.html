@@ -1,0 +1,110 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Overview — Admin{% endblock %}
+{% block page_title %}Overview{% endblock %}
+
+{% block content %}
+<div class="admin-stats-grid">
+  <div class="admin-stat-card">
+    <span class="admin-stat-label">Published Projects</span>
+    <span class="admin-stat-value">{{ stats.projects_published }}</span>
+    <span class="admin-stat-meta">{{ stats.projects_total }} total</span>
+  </div>
+
+  <div class="admin-stat-card">
+    <span class="admin-stat-label">Services</span>
+    <span class="admin-stat-value">{{ stats.services_total }}</span>
+    <span class="admin-stat-meta">across {{ stats.divisions_total }} divisions</span>
+  </div>
+
+  <div class="admin-stat-card">
+    <span class="admin-stat-label">Divisions</span>
+    <span class="admin-stat-value">{{ stats.divisions_total }}</span>
+    <span class="admin-stat-meta">{{ stats.divisions_active }} active</span>
+  </div>
+
+  <div class="admin-stat-card admin-stat-card-accent">
+    <span class="admin-stat-label">New Inquiries</span>
+    <span class="admin-stat-value">{{ stats.inquiries_new }}</span>
+    <span class="admin-stat-meta">{{ stats.inquiries_total }} total</span>
+  </div>
+</div>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>Recent Inquiries</h2>
+  </div>
+
+  {% if recent_inquiries %}
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Received</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inq in recent_inquiries %}
+        <tr>
+          <td><code>{{ inq.reference_number }}</code></td>
+          <td>{{ inq.full_name }}</td>
+          <td>{{ inq.email }}</td>
+          <td><span class="admin-badge admin-badge-{{ inq.status }}">{{ inq.status | replace('_', ' ') | title }}</span></td>
+          <td>{{ inq.created_at[:10] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admin-empty">
+    <p>No inquiries yet. Submissions from the public contact form will appear here.</p>
+  </div>
+  {% endif %}
+</div>
+
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>Recent Projects</h2>
+  </div>
+
+  {% if recent_projects %}
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in recent_projects %}
+        <tr>
+          <td>{{ p.title }}</td>
+          <td>{{ p.category }}</td>
+          <td>
+            {% if p.is_published %}
+            <span class="admin-badge admin-badge-published">Published</span>
+            {% else %}
+            <span class="admin-badge admin-badge-draft">Draft</span>
+            {% endif %}
+          </td>
+          <td>{{ p.created_at[:10] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admin-empty">
+    <p>No projects yet. Add your first one in Phase 6.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

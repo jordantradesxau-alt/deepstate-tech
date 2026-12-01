@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact — Deepstate Tech{% endblock %}
+{% block description %}Get in touch with Deepstate Tech. Tell us about your project and we'll respond within one business day.{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="padding-top: calc(var(--space-24) + 60px); padding-bottom: var(--space-16);">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow">Contact</span>
+      <h1>Let's engineer something together.</h1>
+      <p class="hero-description">
+        Tell us what you're building. We'll respond within one business day with next steps.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-12); align-items: start;">
+
+      <div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div style="padding: var(--space-4) var(--space-6); border-radius: var(--radius); margin-bottom: var(--space-6); background: {% if category == 'error' %}rgba(239, 68, 68, 0.15){% else %}rgba(34, 197, 94, 0.15){% endif %}; border: 1px solid {% if category == 'error' %}#EF4444{% else %}#22C55E{% endif %};">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('public.contact') }}" style="display: grid; gap: var(--space-4);">
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div>
+              <label for="full_name" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem; color: var(--text-secondary);">Full Name *</label>
+              <input type="text" id="full_name" name="full_name" required
+                     style="width: 100%; padding: var(--space-3) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+            </div>
+            <div>
+              <label for="email" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem; color: var(--text-secondary);">Email *</label>
+              <input type="email" id="email" name="email" required
+                     style="width: 100%; padding: var(--space-3) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div>
+              <label for="phone" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem; color: var(--text-secondary);">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone"
+                     style="width: 100%; padding: var(--space-3) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+            </div>
+            <div>
+              <label for="business_name" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem; color: var(--text-secondary);">Business Name (optional)</label>
+              <input type="text" id="business_name" name="business_name"
+                     style="width: 100%; padding: var(--space-3) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+            </div>
+          </div>
+
+          <div>
+            <label for="division_id" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem; color: var(--text-secondary);">Service Division *</label>
+            <select id="division_id" name="division_id" required
+                    style="width: 100%; padding: var(--space-3) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+              <option value="">Select a division</option>
+              {% for d in divisions %}
+              <option value="{{ d.id }}" {% if request.args.get('division') == d.slug %}selected{% endif %}>{{ d.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div>
+            <label for="budget_range" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem; color: var(--text-secondary);">Budget Range (optional)</label>
+            <select id="budget_range" name="budget_range"
+                    style="width: 100%; padding: var(--space-3) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary);">
+              <option value="">Prefer not to say</option>
+              <option value="under_50k">Under KES 50,000</option>
+              <option value="50k_150k">KES 50,000 — 150,000</option>
+              <option value="150k_500k">KES 150,000 — 500,000</option>
+              <option value="500k_plus">KES 500,000+</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="project_description" style="display: block; margin-bottom: var(--space-2); font-size: 0.875rem; color: var(--text-secondary);">Project Description *</label>
+            <textarea id="project_description" name="project_description" rows="6" required
+                      placeholder="What are you trying to build? What problem are you solving?"
+                      style="width: 100%; padding: var(--space-3) var(--space-4); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary); font-family: inherit; resize: vertical;"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="justify-self: start;">Send Message</button>
+        </form>
+      </div>
+
+      <div style="position: sticky; top: 100px;">
+        <div class="division-card">
+          <h4 style="margin-bottom: var(--space-4);">Direct contact</h4>
+          <ul style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <li><span class="text-muted" style="font-size: 0.875rem;">Email</span><br><a href="mailto:hello@deepstatetech.co.ke" style="color: var(--blue-light);">hello@deepstatetech.co.ke</a></li>
+            <li><span class="text-muted" style="font-size: 0.875rem;">WhatsApp</span><br><a href="#" style="color: var(--blue-light);">Available on request</a></li>
+            <li><span class="text-muted" style="font-size: 0.875rem;">Response time</span><br><span style="color: var(--text-secondary);">Within 1 business day</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

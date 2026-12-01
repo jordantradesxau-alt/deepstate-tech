@@ -1,0 +1,42 @@
+<aside class="admin-sidebar" id="adminSidebar">
+  <div class="admin-sidebar-brand">
+    <a href="{{ url_for('admin.dashboard') }}" class="navbar-logo">
+      <span class="navbar-logo-mark">D</span>
+      <span class="navbar-logo-text">Deepstate <span class="tech">Tech</span></span>
+    </a>
+    <span class="admin-sidebar-tag">Admin</span>
+  </div>
+
+  <nav class="admin-nav">
+    <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+      <span class="admin-nav-icon">◉</span> Overview
+    </a>
+    <a href="{{ url_for('admin.projects') }}" class="admin-nav-link {% if request.endpoint and request.endpoint.startswith('admin.project') %}active{% endif %}">
+      <span class="admin-nav-icon">▤</span> Projects
+    </a>
+    <a href="#" class="admin-nav-link disabled">
+      <span class="admin-nav-icon">◫</span> Divisions
+    </a>
+    <a href="#" class="admin-nav-link disabled">
+      <span class="admin-nav-icon">◈</span> Services
+    </a>
+    <a href="#" class="admin-nav-link disabled">
+      <span class="admin-nav-icon">❝</span> Testimonials
+    </a>
+    <a href="#" class="admin-nav-link disabled">
+      <span class="admin-nav-icon">✉</span> Inquiries
+    </a>
+    <a href="#" class="admin-nav-link disabled">
+      <span class="admin-nav-icon">▦</span> Media Library
+    </a>
+    <a href="#" class="admin-nav-link disabled">
+      <span class="admin-nav-icon">⚙</span> Settings
+    </a>
+  </nav>
+
+  <div class="admin-sidebar-footer">
+    <a href="{{ url_for('public.index') }}" class="admin-nav-link" target="_blank" rel="noopener">
+      <span class="admin-nav-icon">↗</span> View site
+    </a>
+  </div>
+</aside>

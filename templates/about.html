@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}About — Deepstate Tech{% endblock %}
+{% block description %}Deepstate Tech is a multidisciplinary software engineering company. Learn about our approach, philosophy and divisions.{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="padding-top: calc(var(--space-24) + 60px); padding-bottom: var(--space-16);">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow">About Deepstate Tech</span>
+      <h1>We build the systems businesses actually run on.</h1>
+      <p class="hero-description">
+        Deepstate Tech is a multidisciplinary technology and software engineering company. We design, build and maintain digital systems for businesses that need more than a website — they need infrastructure.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width: 820px;">
+    <div style="margin-bottom: var(--space-12);">
+      <span class="eyebrow">Our Story</span>
+      <h2 style="margin-bottom: var(--space-4);">Built to engineer, not just to impress.</h2>
+      <p style="font-size: 1.0625rem; margin-bottom: var(--space-4);">
+        Deepstate Tech was founded to close a specific gap: businesses need software that works as reliably as the operations it supports — not flashy prototypes that break under load, and not templates that force them into someone else's assumptions.
+      </p>
+      <p style="font-size: 1.0625rem;">
+        We work across six technical divisions so that each project gets exactly the expertise it needs, without overselling or gaps. Websites, custom software, data dashboards, automation, digital operations, and infrastructure support — under one engineering studio.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-bottom: var(--space-12);">
+      <div class="division-card">
+        <span class="eyebrow">Mission</span>
+        <p style="margin-top: var(--space-3);">Engineer practical technology that helps businesses operate more efficiently, present themselves professionally, and make better decisions.</p>
+      </div>
+      <div class="division-card">
+        <span class="eyebrow">Vision</span>
+        <p style="margin-top: var(--space-3);">Become the engineering partner of choice for businesses that take their digital infrastructure seriously.</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom: var(--space-12);">
+      <span class="eyebrow">Engineering Philosophy</span>
+      <h2 style="margin-bottom: var(--space-6);">Four principles guide every project.</h2>
+
+      <div class="process-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="process-step">
+          <h4>Tailored Engineering</h4>
+          <p>Every system is built around how your business actually works, not around a template.</p>
+        </div>
+        <div class="process-step">
+          <h4>Functional by Design</h4>
+          <p>Interfaces are designed for the people who use them daily — clear, fast, predictable.</p>
+        </div>
+        <div class="process-step">
+          <h4>Built for Growth</h4>
+          <p>Architecture that scales as your business grows — no rewrites when you double in size.</p>
+        </div>
+        <div class="process-step">
+          <h4>Long-Term Partnership</h4>
+          <p>We stay involved after launch — maintenance, updates, and support for as long as you need.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow">Our Divisions</span>
+      <h2 style="margin-bottom: var(--space-4);">Six technical divisions, one studio.</h2>
+      <p style="margin-bottom: var(--space-6);">Each division handles a distinct domain, and projects draw from as many as they need.</p>
+      <a href="{{ url_for('public.services') }}" class="btn btn-secondary">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-cta">
+  <div class="container">
+    <span class="eyebrow">Let's Talk</span>
+    <h2>Have a project in mind?</h2>
+    <a href="{{ url_for('public.contact') }}" class="btn btn-primary btn-lg">Start a Project</a>
+  </div>
+</section>
+
+{% endblock %}

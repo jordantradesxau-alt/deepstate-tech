@@ -1,0 +1,144 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}{% if is_edit %}Edit Project{% else %}New Project{% endif %} — Admin{% endblock %}
+{% block page_title %}{% if is_edit %}Edit Project{% else %}New Project{% endif %}{% endblock %}
+
+{% block content %}
+<form method="POST" class="admin-form">
+
+  <div class="admin-form-section">
+    <h3>Basics</h3>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Title *</label>
+        <input type="text" name="title" value="{{ project.title or '' }}" required>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Slug</label>
+        <input type="text" name="slug" value="{{ project.slug or '' }}" placeholder="auto-generated from title if blank">
+      </div>
+      <div class="admin-form-field">
+        <label>Category *</label>
+        <select name="category" required>
+          <option value="">Select category</option>
+          {% for c in categories %}
+          <option value="{{ c }}" {% if project.category == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Type *</label>
+        <select name="project_type">
+          {% for t in types %}
+          <option value="{{ t }}" {% if (project.project_type or 'client') == t %}selected{% endif %}>{{ t | title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="admin-form-field">
+        <label>Cover Image Path</label>
+        <input type="text" name="cover_image_path" value="{{ project.cover_image_path or '' }}" placeholder="e.g. /static/images/projects/demo.png">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Short Description * <span class="admin-form-hint">shown in list and cards — 1–2 sentences</span></label>
+        <textarea name="short_description" rows="2" required>{{ project.short_description or '' }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-section">
+    <h3>Case Study</h3>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Problem Statement</label>
+        <textarea name="problem_statement" rows="3">{{ project.problem_statement or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Solution</label>
+        <textarea name="solution" rows="3">{{ project.solution or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Full Description</label>
+        <textarea name="full_description" rows="5">{{ project.full_description or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Key Features <span class="admin-form-hint">comma-separated</span></label>
+        <textarea name="features" rows="2" placeholder="User authentication, Payment integration, Admin dashboard">{{ project.features | join(', ') if project.features else '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Technologies <span class="admin-form-hint">comma-separated</span></label>
+        <input type="text" name="technologies" value="{{ project.technologies | join(', ') if project.technologies else '' }}" placeholder="Python, Flask, Supabase">
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-section">
+    <h3>Links</h3>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Live URL</label>
+        <input type="url" name="live_url" value="{{ project.live_url or '' }}" placeholder="https://">
+      </div>
+      <div class="admin-form-field">
+        <label>Demo URL</label>
+        <input type="url" name="demo_url" value="{{ project.demo_url or '' }}" placeholder="https://">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>GitHub URL</label>
+        <input type="url" name="github_url" value="{{ project.github_url or '' }}" placeholder="https://github.com/...">
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-section">
+    <h3>Publishing</h3>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label class="admin-checkbox">
+          <input type="checkbox" name="is_published" {% if project.is_published %}checked{% endif %}>
+          Published (visible on public site)
+        </label>
+      </div>
+      <div class="admin-form-field">
+        <label class="admin-checkbox">
+          <input type="checkbox" name="is_featured" {% if project.is_featured %}checked{% endif %}>
+          Featured (shown on homepage)
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-actions">
+    <a href="{{ url_for('admin.projects') }}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">{% if is_edit %}Save Changes{% else %}Create Project{% endif %}</button>
+  </div>
+
+</form>
+{% endblock %}
