@@ -1,0 +1,70 @@
+{% extends 'admin/base.html' %}
+{% block title %}{% if is_edit %}Edit Service{% else %}New Service{% endif %} — Admin{% endblock %}
+{% block page_title %}{% if is_edit %}Edit Service{% else %}New Service{% endif %}{% endblock %}
+
+{% block content %}
+<form method="POST" class="admin-form">
+  <div class="admin-form-section">
+    <h3>Service Details</h3>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Name *</label>
+        <input type="text" name="name" value="{{ service.name or '' }}" required>
+      </div>
+      <div class="admin-form-field">
+        <label>Slug</label>
+        <input type="text" name="slug" value="{{ service.slug or '' }}" placeholder="auto-generated">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Division *</label>
+        <select name="division_id" required>
+          <option value="">Select division</option>
+          {% for d in divisions %}
+          <option value="{{ d.id }}" {% if service.division_id == d.id %}selected{% endif %}>{{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="admin-form-field">
+        <label>Display Order</label>
+        <input type="number" name="display_order" value="{{ service.display_order or 0 }}" min="0">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Short Description *</label>
+        <textarea name="short_description" rows="2" required>{{ service.short_description or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Full Description</label>
+        <textarea name="description" rows="3">{{ service.description or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Image Path</label>
+        <input type="text" name="image_path" value="{{ service.image_path or '' }}">
+      </div>
+      <div class="admin-form-field">
+        <label class="admin-checkbox">
+          <input type="checkbox" name="is_active" {% if service.is_active or not is_edit %}checked{% endif %}>
+          Active
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-actions">
+    <a href="{{ url_for('admin.services') }}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">{% if is_edit %}Save Changes{% else %}Create Service{% endif %}</button>
+  </div>
+</form>
+{% endblock %}

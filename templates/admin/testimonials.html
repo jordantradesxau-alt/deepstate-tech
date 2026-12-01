@@ -1,0 +1,64 @@
+{% extends 'admin/base.html' %}
+{% block title %}Testimonials — Admin{% endblock %}
+{% block page_title %}Testimonials{% endblock %}
+
+{% block content %}
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Testimonials</h2>
+    <a href="{{ url_for('admin.testimonial_new') }}" class="btn btn-primary btn-sm">+ New Testimonial</a>
+  </div>
+
+  {% if testimonials %}
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Rating</th>
+          <th>Review</th>
+          <th>Status</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in testimonials %}
+        <tr>
+          <td>
+            <strong style="color: var(--text-primary);">{{ t.customer_name }}</strong>
+            {% if t.company_name %}<div style="font-size: 0.8125rem; color: var(--text-muted);">{{ t.company_name }}</div>{% endif %}
+          </td>
+          <td>
+            {% if t.rating %}
+              <span style="color: #FCD34D;">{{ '★' * t.rating }}{{ '☆' * (5 - t.rating) }}</span>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td style="max-width: 320px;">{{ t.review_text[:100] }}{% if t.review_text|length > 100 %}…{% endif %}</td>
+          <td>
+            {% if t.is_published %}
+            <span class="admin-badge admin-badge-published">Published</span>
+            {% else %}
+            <span class="admin-badge admin-badge-draft">Draft</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right;">
+            <a href="{{ url_for('admin.testimonial_edit', testimonial_id=t.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+            <form method="POST" action="{{ url_for('admin.testimonial_delete', testimonial_id=t.id) }}" style="display:inline;" onsubmit="return confirm('Delete this testimonial?');">
+              <button type="submit" class="btn btn-sm" style="color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); background: transparent;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admin-empty">
+    <p>No testimonials yet. Only add genuine approved reviews.</p>
+    <a href="{{ url_for('admin.testimonial_new') }}" class="btn btn-primary" style="margin-top: var(--space-4);">Add testimonial</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

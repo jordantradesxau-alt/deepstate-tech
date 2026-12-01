@@ -1,0 +1,54 @@
+{% extends 'admin/base.html' %}
+{% block title %}{% if is_edit %}Edit Testimonial{% else %}New Testimonial{% endif %} — Admin{% endblock %}
+{% block page_title %}{% if is_edit %}Edit Testimonial{% else %}New Testimonial{% endif %}{% endblock %}
+
+{% block content %}
+<form method="POST" class="admin-form">
+  <div class="admin-form-section">
+    <h3>Testimonial</h3>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Customer Name *</label>
+        <input type="text" name="customer_name" value="{{ testimonial.customer_name or '' }}" required>
+      </div>
+      <div class="admin-form-field">
+        <label>Company Name</label>
+        <input type="text" name="company_name" value="{{ testimonial.company_name or '' }}">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Rating (1–5)</label>
+        <input type="number" name="rating" min="1" max="5" value="{{ testimonial.rating or '' }}">
+      </div>
+      <div class="admin-form-field">
+        <label>Image / Logo Path</label>
+        <input type="text" name="image_path" value="{{ testimonial.image_path or '' }}">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Review Text *</label>
+        <textarea name="review_text" rows="5" required>{{ testimonial.review_text or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label class="admin-checkbox">
+          <input type="checkbox" name="is_published" {% if testimonial.is_published %}checked{% endif %}>
+          Published (visible on public site)
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-actions">
+    <a href="{{ url_for('admin.testimonials') }}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">{% if is_edit %}Save Changes{% else %}Create Testimonial{% endif %}</button>
+  </div>
+</form>
+{% endblock %}

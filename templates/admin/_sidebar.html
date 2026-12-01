@@ -14,13 +14,13 @@
     <a href="{{ url_for('admin.projects') }}" class="admin-nav-link {% if request.endpoint and request.endpoint.startswith('admin.project') %}active{% endif %}">
       <span class="admin-nav-icon">▤</span> Projects
     </a>
-    <a href="#" class="admin-nav-link disabled">
+    <a href="{{ url_for('admin.divisions') }}" class="admin-nav-link {% if request.endpoint and request.endpoint.startswith('admin.division') %}active{% endif %}">
       <span class="admin-nav-icon">◫</span> Divisions
     </a>
-    <a href="#" class="admin-nav-link disabled">
+    <a href="{{ url_for('admin.services') }}" class="admin-nav-link {% if request.endpoint and request.endpoint.startswith('admin.service') %}active{% endif %}">
       <span class="admin-nav-icon">◈</span> Services
     </a>
-    <a href="#" class="admin-nav-link disabled">
+    <a href="{{ url_for('admin.testimonials') }}" class="admin-nav-link {% if request.endpoint and request.endpoint.startswith('admin.testimonial') %}active{% endif %}">
       <span class="admin-nav-icon">❝</span> Testimonials
     </a>
     <a href="#" class="admin-nav-link disabled">
@@ -29,7 +29,7 @@
     <a href="#" class="admin-nav-link disabled">
       <span class="admin-nav-icon">▦</span> Media Library
     </a>
-    <a href="#" class="admin-nav-link disabled">
+    <a href="{{ url_for('admin.settings') }}" class="admin-nav-link {% if request.endpoint == 'admin.settings' %}active{% endif %}">
       <span class="admin-nav-icon">⚙</span> Settings
     </a>
   </nav>

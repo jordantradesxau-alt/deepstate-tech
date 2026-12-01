@@ -1,0 +1,56 @@
+{% extends 'admin/base.html' %}
+{% block title %}Divisions — Admin{% endblock %}
+{% block page_title %}Divisions{% endblock %}
+
+{% block content %}
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Divisions</h2>
+    <a href="{{ url_for('admin.division_new') }}" class="btn btn-primary btn-sm">+ New Division</a>
+  </div>
+
+  {% if divisions %}
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in divisions %}
+        <tr>
+          <td>{{ d.display_order }}</td>
+          <td>
+            <strong style="color: var(--text-primary);">{{ d.name }}</strong>
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">/{{ d.slug }}</div>
+          </td>
+          <td>
+            {% if d.is_active %}
+            <span class="admin-badge admin-badge-published">Active</span>
+            {% else %}
+            <span class="admin-badge admin-badge-draft">Inactive</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right;">
+            <a href="{{ url_for('admin.division_edit', division_id=d.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+            <form method="POST" action="{{ url_for('admin.division_delete', division_id=d.id) }}" style="display:inline;" onsubmit="return confirm('Delete {{ d.name }}?');">
+              <button type="submit" class="btn btn-sm" style="color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); background: transparent;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admin-empty">
+    <p>No divisions.</p>
+    <a href="{{ url_for('admin.division_new') }}" class="btn btn-primary" style="margin-top: var(--space-4);">Create division</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

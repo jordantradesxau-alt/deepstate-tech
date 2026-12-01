@@ -1,0 +1,110 @@
+{% extends 'admin/base.html' %}
+{% block title %}Site Settings — Admin{% endblock %}
+{% block page_title %}Site Settings{% endblock %}
+
+{% block content %}
+<form method="POST" class="admin-form">
+
+  <div class="admin-form-section">
+    <h3>Company Identity</h3>
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Company Name</label>
+        <input type="text" name="company_name" value="{{ settings.get('company_name', '') }}">
+      </div>
+      <div class="admin-form-field">
+        <label>Tagline</label>
+        <input type="text" name="tagline" value="{{ settings.get('tagline', '') }}">
+      </div>
+    </div>
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Company Introduction</label>
+        <textarea name="intro" rows="3">{{ settings.get('intro', '') }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-section">
+    <h3>Contact</h3>
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Contact Email</label>
+        <input type="email" name="contact_email" value="{{ settings.get('contact_email', '') }}">
+      </div>
+      <div class="admin-form-field">
+        <label>WhatsApp Number</label>
+        <input type="text" name="whatsapp" value="{{ settings.get('whatsapp', '') }}">
+      </div>
+    </div>
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ settings.get('phone', '') }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-section">
+    <h3>Social</h3>
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>LinkedIn URL</label>
+        <input type="url" name="social_linkedin" value="{{ settings.get('social_linkedin', '') }}">
+      </div>
+      <div class="admin-form-field">
+        <label>Twitter / X URL</label>
+        <input type="url" name="social_twitter" value="{{ settings.get('social_twitter', '') }}">
+      </div>
+    </div>
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Instagram URL</label>
+        <input type="url" name="social_instagram" value="{{ settings.get('social_instagram', '') }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-section">
+    <h3>Homepage</h3>
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Homepage Headline</label>
+        <input type="text" name="homepage_headline" value="{{ settings.get('homepage_headline', '') }}">
+      </div>
+    </div>
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Homepage Intro</label>
+        <textarea name="homepage_intro" rows="3">{{ settings.get('homepage_intro', '') }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-section">
+    <h3>Footer & SEO</h3>
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Footer Description</label>
+        <textarea name="footer_description" rows="2">{{ settings.get('footer_description', '') }}</textarea>
+      </div>
+    </div>
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>SEO Title</label>
+        <input type="text" name="seo_title" value="{{ settings.get('seo_title', '') }}">
+      </div>
+    </div>
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>SEO Description</label>
+        <textarea name="seo_description" rows="2">{{ settings.get('seo_description', '') }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-actions">
+    <button type="submit" class="btn btn-primary">Save Settings</button>
+  </div>
+</form>
+{% endblock %}

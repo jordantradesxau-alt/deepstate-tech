@@ -1,0 +1,58 @@
+{% extends 'admin/base.html' %}
+{% block title %}Services — Admin{% endblock %}
+{% block page_title %}Services{% endblock %}
+
+{% block content %}
+<div class="admin-section">
+  <div class="admin-section-header">
+    <h2>All Services</h2>
+    <a href="{{ url_for('admin.service_new') }}" class="btn btn-primary btn-sm">+ New Service</a>
+  </div>
+
+  {% if services %}
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Service</th>
+          <th>Division</th>
+          <th>Status</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in services %}
+        <tr>
+          <td>{{ s.display_order }}</td>
+          <td>
+            <strong style="color: var(--text-primary);">{{ s.name }}</strong>
+            <div style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 2px;">{{ s.short_description }}</div>
+          </td>
+          <td>{{ division_map.get(s.division_id, '—') }}</td>
+          <td>
+            {% if s.is_active %}
+            <span class="admin-badge admin-badge-published">Active</span>
+            {% else %}
+            <span class="admin-badge admin-badge-draft">Inactive</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right;">
+            <a href="{{ url_for('admin.service_edit', service_id=s.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+            <form method="POST" action="{{ url_for('admin.service_delete', service_id=s.id) }}" style="display:inline;" onsubmit="return confirm('Delete {{ s.name }}?');">
+              <button type="submit" class="btn btn-sm" style="color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); background: transparent;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admin-empty">
+    <p>No services yet.</p>
+    <a href="{{ url_for('admin.service_new') }}" class="btn btn-primary" style="margin-top: var(--space-4);">Create service</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

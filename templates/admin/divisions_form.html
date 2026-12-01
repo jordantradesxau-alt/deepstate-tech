@@ -1,0 +1,61 @@
+{% extends 'admin/base.html' %}
+{% block title %}{% if is_edit %}Edit Division{% else %}New Division{% endif %} — Admin{% endblock %}
+{% block page_title %}{% if is_edit %}Edit Division{% else %}New Division{% endif %}{% endblock %}
+
+{% block content %}
+<form method="POST" class="admin-form">
+  <div class="admin-form-section">
+    <h3>Division Details</h3>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Name *</label>
+        <input type="text" name="name" value="{{ division.name or '' }}" required>
+      </div>
+      <div class="admin-form-field">
+        <label>Slug</label>
+        <input type="text" name="slug" value="{{ division.slug or '' }}" placeholder="auto-generated if blank">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label>Display Order</label>
+        <input type="number" name="display_order" value="{{ division.display_order or 0 }}" min="0">
+      </div>
+      <div class="admin-form-field">
+        <label>Image Path</label>
+        <input type="text" name="image_path" value="{{ division.image_path or '' }}">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Short Description *</label>
+        <textarea name="short_description" rows="2" required>{{ division.short_description or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field admin-form-field-full">
+        <label>Full Description</label>
+        <textarea name="description" rows="4">{{ division.description or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-field">
+        <label class="admin-checkbox">
+          <input type="checkbox" name="is_active" {% if division.is_active or not is_edit %}checked{% endif %}>
+          Active (visible on public site)
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-form-actions">
+    <a href="{{ url_for('admin.divisions') }}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">{% if is_edit %}Save Changes{% else %}Create Division{% endif %}</button>
+  </div>
+</form>
+{% endblock %}
